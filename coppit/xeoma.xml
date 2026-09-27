@@ -1,61 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Container>
+<Container version="2">
   <Name>Xeoma</Name>
-  <Beta>False</Beta>
-  <Project>http://felenasoft.com/xeoma/</Project>
-  <Changes>
-  </Changes>
-  <Category>HomeAutomation: Network:Other</Category>
-  <Support>https://forums.lime-technology.com/topic/56659-xeoma-surveillance-software/</Support>
-  <Description>
-    This is a Docker container for running Xeoma (http://felenasoft.com/xeoma/en/), surveillance software developed by
-    Felena Soft. It supports a wide range of security cameras, has low CPU overhead, and a very easy-to-use interface.
-    The container is just for the server, and does not have a user interface. Run the client on any computer and connect
-    to the server on port 8090.[br][br]
-    For additional usage information, visit [b]https://hub.docker.com/r/coppit/xeoma/[/b].
-  </Description>
-  <Overview>
-    Xeoma is surveillance software. Connect your cameras and record any detected movement.
-  </Overview>
-  <Registry>https://hub.docker.com/r/coppit/xeoma/</Registry>
   <Repository>coppit/xeoma</Repository>
-  <BindTime>true</BindTime>
+  <Registry>https://hub.docker.com/r/coppit/xeoma/</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Environment/>
-  <Networking>
-    <Mode>bridge</Mode>
-    <Publish>
-      <Port>
-        <HostPort>8090</HostPort>
-        <ContainerPort>8090</ContainerPort>
-        <Protocol>tcp</Protocol>
-      </Port>
-      <Port>
-        <HostPort>10090</HostPort>
-        <ContainerPort>10090</ContainerPort>
-        <Protocol>tcp</Protocol>
-      </Port>
-    </Publish>
-  </Networking>
-  <Environment>
-    <Variable>
-      <Name>VERSION</Name>
-      <Value>latest</Value>
-    </Variable>
-  </Environment>
-  <Data>
-    <Volume>
-      <HostDir></HostDir>
-      <ContainerDir>/config</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir></HostDir>
-      <ContainerDir>/archive</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-  </Data>
+  <Project>https://felenasoft.com/xeoma/</Project>
+  <Support>https://forums.unraid.net/topic/56659-xeoma-surveillance-software/</Support>
+  <TemplateURL>https://raw.githubusercontent.com/coppit/docker-templates/master/coppit/xeoma.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/coppit/docker-xeoma/master/README.md</ReadMe>
+  <Category>HomeAutomation: Network:Other</Category>
+  <Overview>
+    Xeoma is video surveillance software for connecting security cameras and recording detected movement.
+    Connect with the Xeoma desktop client on port 8090. The optional Xeoma web interface uses port 10090.
+
+    On first start without a password, the container creates xeoma.conf and an empty xeoma_password in the config
+    directory, then exits. Put only your password in xeoma_password, without quotes or escaping, then restart.
+    Trailing newlines are ignored. Startup is prevented if no password is supplied.
+
+    Alternatively, select an existing host file under Password File to mount it read-only at /config/xeoma_password.
+    Create that file before installing the container; leave the field blank to use the file in the config directory.
+    A valid password file overrides legacy PASSWORD settings. The legacy password environment variable remains
+    supported but logs a warning; add a Variable named PASSWORD if needed. A password file is recommended because
+    its contents are not stored in the template. Set MAC_ADDRESS in xeoma.conf if you need a fixed licensing identity.
+    Environment variables override matching config-file settings.
+
+    PUID and PGID default to Unraid's nobody/users IDs (99/100). On migration from the older image, storage ownership
+    is updated once; this can take time for large archives. Choose IDs before starting and preserve existing storage
+    mappings and MAC settings when upgrading. See the linked README for configuration and migration details.
+  </Overview>
   <WebUI>http://[IP]:[PORT:10090]/</WebUI>
-  <Banner/>
   <Icon>https://raw.githubusercontent.com/coppit/docker-xeoma/master/xeoma.png</Icon>
+  <Config Name="Xeoma Client Port" Target="8090" Default="8090" Mode="tcp" Description="Port used by the Xeoma client to connect to this server." Type="Port" Display="always" Required="true" Mask="false">8090</Config>
+  <Config Name="Web Interface Port" Target="10090" Default="10090" Mode="tcp" Description="Port for Xeoma's web interface, when enabled in Xeoma." Type="Port" Display="always" Required="true" Mask="false">10090</Config>
+  <Config Name="Config Directory" Target="/config" Default="/mnt/user/appdata/xeoma" Mode="rw" Description="Persistent configuration and downloads. On first start, fill the generated xeoma_password file here and restart. No edits to xeoma.conf are required for the default settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/xeoma</Config>
+  <Config Name="Archive Directory" Target="/archive" Default="" Mode="rw" Description="Host directory for saved camera recordings. Preserve your existing archive path when upgrading." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Password File" Target="/config/xeoma_password" Default="" Mode="ro" Description="Optional existing host FILE containing only the password, without quotes or escaping. Create it before mapping; a missing path may become a directory. Leave blank to use xeoma_password inside Config Directory. A valid file overrides legacy PASSWORD settings." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID for configuration and recordings. Unraid nobody is 99. Changing this ID triggers storage ownership migration." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID for configuration and recordings. Unraid users is 100. Changing this ID triggers storage ownership migration." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="022" Mode="" Description="Permission mask for new files: 022 allows others to read; 002 also allows group writes; 007 restricts access to owner and group. Does not change existing file permissions." Type="Variable" Display="advanced" Required="true" Mask="false">022</Config>
+  <Config Name="Xeoma Version" Target="VERSION" Default="latest" Mode="" Description="latest or latest_beta enables hourly updates. A fixed version (for example 25.8.22) or download URL disables automatic updates. This value overrides VERSION in xeoma.conf." Type="Variable" Display="always" Required="false" Mask="false">latest</Config>
+  <Config Name="Archive Cache Directory" Target="/archive-cache" Default="" Mode="rw" Description="Optional host directory for Xeoma's archive cache. Leave blank to disable archive caching." Type="Path" Display="advanced" Required="false" Mask="false"/>
 </Container>
