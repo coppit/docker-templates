@@ -6,6 +6,7 @@
   <Network>bridge</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
+  <ExtraParams>--cap-add=NET_ADMIN</ExtraParams>
   <Project>https://felenasoft.com/xeoma/</Project>
   <Support>https://forums.unraid.net/topic/56659-xeoma-surveillance-software/</Support>
   <TemplateURL>https://raw.githubusercontent.com/coppit/docker-templates/master/coppit/xeoma.xml</TemplateURL>
@@ -23,8 +24,18 @@
     Create that file before installing the container; leave the field blank to use the file in the config directory.
     A valid password file overrides legacy PASSWORD settings. The legacy password environment variable remains
     supported but logs a warning; add a Variable named PASSWORD if needed. A password file is recommended because
-    its contents are not stored in the template. Set MAC_ADDRESS in xeoma.conf if you need a fixed licensing identity.
-    Environment variables override matching config-file settings.
+    its contents are not stored in the template. Environment variables override matching config-file settings.
+
+    On bridged networking, the container saves its detected MAC in xeoma.conf when MAC_ADDRESS is empty and uses it for
+    later starts. Extra Parameters includes --cap-add=NET_ADMIN by default to allow the MAC to be set.  This helps
+    preserve Xeoma's licensing identity across container recreation, but does not guarantee license stability. When
+    migrating a licensed installation, set MAC_ADDRESS to the old container's MAC before starting.
+
+    Alternatively, set the saved MAC using Unraid's MAC address field, then remove --cap-add=NET_ADMIN from
+    Extra Parameters in Advanced View. Keep MAC_ADDRESS in xeoma.conf for comparison: matching addresses require
+    no capability. If the address changes and cannot be restored, startup continues with a licensing warning.
+    Only veth interfaces (Docker bridge networking) are changed automatically. For host networking, remove
+    --cap-add=NET_ADMIN and clear MAC_ADDRESS; for other network types, manage the MAC through Docker/Unraid.
 
     PUID and PGID default to Unraid's nobody/users IDs (99/100). On migration from the older image, storage ownership
     is updated once; this can take time for large archives. Choose IDs before starting and preserve existing storage
