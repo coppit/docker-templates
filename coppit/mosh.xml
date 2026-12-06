@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Plugin>
+  <Name>Mosh</Name>
+  <Overview>Installs mosh-server, the server side of Mosh, the mobile shell. Mosh is an improved SSH that stays connected through sleep, roaming and flaky networks such as a VPN on a phone. Connect with a Mosh client such as Termius, Blink or the mosh command.</Overview>
+  <PluginURL>https://raw.githubusercontent.com/coppit/unraid-mosh/master/mosh.plg</PluginURL>
+  <PluginAuthor>David Coppit</PluginAuthor>
+  <Support>https://github.com/coppit/unraid-mosh/issues</Support>
+  <Project>https://github.com/coppit/unraid-mosh</Project>
+  <ReadMe>https://raw.githubusercontent.com/coppit/unraid-mosh/master/README.md</ReadMe>
+  <Category>Tools:System</Category>
+  <Icon>https://raw.githubusercontent.com/coppit/unraid-mosh/master/mosh.png</Icon>
+  <License>LGPL-2.1</License>
+</Plugin>
