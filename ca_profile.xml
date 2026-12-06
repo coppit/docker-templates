@@ -1,0 +1,6 @@
+<CommunityApplications>
+  <Profile>
+    Templates and plugins maintained by David Coppit: the Xeoma surveillance container and the Mosh plugin, which installs mosh-server for Mosh clients such as Termius or Blink. Support links are on each app.
+  </Profile>
+  <WebPage>https://github.com/coppit/docker-templates</WebPage>
+</CommunityApplications>
