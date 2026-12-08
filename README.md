@@ -1,13 +1,19 @@
-# docker-templates
+# coppit's Community Apps templates
 
-Installation:
+Unraid Community Apps repository for apps maintained by David Coppit.
 
-1. Open unRAID GUI (at least unRaid 6 beta14b)
-2. Click on the Docker tab
-3. Add the following line under "Template Repositories"
+- `ca_profile.xml`: repository overview shown in Community Apps.
+- `templates/`: one Docker app template per file.
+  - `xeoma.xml`: Xeoma video surveillance ([coppit/docker-xeoma](https://github.com/coppit/docker-xeoma)).
+- `plugins/`: one plugin wrapper per file.
+  - `mosh.xml`: Mosh server plugin ([coppit/unraid-mosh](https://github.com/coppit/unraid-mosh)).
 
-`https://github.com/coppit/docker-templates`
+## Installation
 
-Alternatively, you can install the Community Repositories plugin, available [on the unRAID
-forums](http://lime-technology.com/forum/index.php?topic=39106.0). Then look for coppit's repository under the Docker
-tab.
+Install from the **Apps** tab in Unraid (Community Applications) and search for Xeoma or Mosh.
+
+## Maintenance notes
+
+- Keep each template's `TemplateURL` pointed at the raw GitHub URL of that exact file.
+- A plugin wrapper's `PluginURL` must match the `pluginURL` in the `.plg` file exactly.
+- After pushing changes, run **Validate** and **Scan** in the Community Apps submit flow.

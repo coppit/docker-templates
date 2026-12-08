@@ -9,7 +9,7 @@
   <ExtraParams>--cap-add=NET_ADMIN</ExtraParams>
   <Project>https://felenasoft.com/xeoma/</Project>
   <Support>https://forums.unraid.net/topic/56659-xeoma-surveillance-software/</Support>
-  <TemplateURL>https://raw.githubusercontent.com/coppit/docker-templates/master/coppit/xeoma.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/coppit/docker-templates/master/templates/xeoma.xml</TemplateURL>
   <ReadMe>https://raw.githubusercontent.com/coppit/docker-xeoma/master/README.md</ReadMe>
   <Category>HomeAutomation: Network:Other</Category>
   <Overview>
